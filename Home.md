@@ -12,7 +12,7 @@ The [FluentInterpreter NuGet package](https://www.nuget.org/packages/FluentInter
 
 To use the FluentInterpreter you have to install the NuGet package in the project (or projects) where your configuration logic is located.
 
-To configure a type resolver for your database you should call the `ConfigureTypeResolver` extension method of the `DbContext` class located in the `FluentInterpreter.PropertiesConfiguration` namespace. You can pass to that method your own custom implementation of the `ITypeResolver` interface otherwise a default one is assigned if such exists for the current provider.
+To configure a type resolver for your database you should call the `ConfigureTypeResolver` extension method of the `DbContext` class located in the `FluentInterpreter.PropertiesConfiguration` namespace. You can pass to that method your own custom implementation of the `ITypeResolver` interface. Otherwise a default one is assigned if such exists for the current provider.
 
     public class MyDbContext : DbContext
     {
