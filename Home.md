@@ -1,4 +1,4 @@
-# What is [FluentInterpreter](https://www.nuget.org/packages/FluentInterpreter)
+# What the FluentInterpreter NuGet package provides
 
 The [FluentInterpreter NuGet package](https://www.nuget.org/packages/FluentInterpreter/) provides:
 
