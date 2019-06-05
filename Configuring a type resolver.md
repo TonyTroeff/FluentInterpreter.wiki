@@ -19,7 +19,7 @@ public class MyDbContext : DbContext
         // Here (before applying any configurations) you should configure a default ITypeResolver.
         this.ConfigureTypeResolver();
 
-        // Your configration logic goes here.
+        // Your configuration logic goes here.
     }
 }
 ```
@@ -39,7 +39,7 @@ public class MyDbContext : DbContext
         MyCustomTypeResolver typeResolver = new MyCustomTypeResolver();
         this.ConfigureTypeResolver(typeResolver);
 
-        // Your configration logic goes here.
+        // Your configuration logic goes here.
     }
 }
 ```
