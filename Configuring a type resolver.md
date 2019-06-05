@@ -1,8 +1,8 @@
-# Configuring a type resolver for your database
+# Configuring a type resolver
 
 ## In this page
 
-In this page you will see some examples how to properly configure a type resolver for your database.
+In this page you will learn how to properly configure a type resolver for your database.
 
 - [Default type resolver](#default-type-resolver)
 - [Custom type resolver](#custom-type-resolver)
