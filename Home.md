@@ -1,13 +1,11 @@
-# Home page
-
-## In this page
-
 In this page you will read what you can do using the FluentInterpreter in general and how to implement it in your projects.
+
+# Table of contents
 
 - [Summary](#summary)
 - [Prerequisites](#prerequisites)
 
-## Summary
+# Summary
 
 The FluentInterpreter provides:
 
@@ -15,6 +13,6 @@ The FluentInterpreter provides:
 2. Type resolving functionality with some pre-made resolvers;
 3. Options for customizing both the name conventions and the type resolvers.
 
-## Prerequisites
+# Prerequisites
 
 To use the FluentInterpreter you have to install the [NuGet package](https://www.nuget.org/packages/FluentInterpreter/) in the project (or projects) where your database configuration logic is located.
