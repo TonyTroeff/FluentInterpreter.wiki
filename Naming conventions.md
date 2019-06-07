@@ -2,20 +2,26 @@ In this page you will learn what naming conventions does the FluentInterpreter i
 
 # Table of contents
 
-- [Default naming conventions](#default-naming-conventions)
-  - [Table](#table)
-  - [Property](#property)
-  - [Primary key](#primary-key)
-  - [Foreign key](#foreign-key)
-  - [Index](#index)
-  - [Unique index](#unique-index)
-- [Creating custom naming conventions](#creating-custom-naming-conventions)
+- [Table](#table)
+  - [Default convention](#default-table-convention)
+  - [Implementing custom convention](#implementing-custom-table-convention)
+- [Column](#column)
+  - [Default convention](#default-column-convention)
+  - [Implementing custom convention](#implementing-custom-column-convention)
+- [Primary key](#primary-key)
+  - [Default convention](#default-primary-key-convention)
+  - [Implementing custom convention](#implementing-custom-primary-key-convention)
+- [Foreign key](#foreign-key)
+  - [Default convention](#default-foreign-key-convention)
+  - [Implementing custom convention](#implementing-custom-foreign-key-convention)
+- [Index](#index)
+- [Unique index](#unique-index)
 
-# Default naming conventions
+# Table
 
-## Table
+## Default table convention
 
-Every word in the name of the entity class is pascalized and pluralized.
+A table name is formed as every word in the name of the entity class is pluralized and turned into pascal case.
 
 | Entity name  | Table name     |
 | :----------- | :------------- |
@@ -24,31 +30,187 @@ Every word in the name of the entity class is pascalized and pluralized.
 | Person       | People         |
 | StudentGrade | StudentsGrades |
 
-## Property
+## Implementing custom table convention
 
-The property name is pascalized.
+All you have to do is implement the `ITableNaming` interface in the `FluentInterpreter.NamingConvention` namespace as shown below.
+
+```C#
+using FluentInterpreter.NamingConvention;
+
+public class MyCustomTableNaming : ITableNaming
+{
+    public string GetTableName(Type type)
+    {
+        string result = // Your logic goes here.
+
+        return result;
+    }
+}
+```
+
+Then you have to add an instance of your custom table naming to the `TableNaming` property of the `NamingServices` static class in the `FluentInterpreter.NamingConvention` namespace.
+
+```C#
+public class MyDbContext : DbContext
+{
+    // Your DbSets go here.
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Here (before applying any configurations) you should configure a custom ITableNaming.
+        NamingServices.TableNaming = new MyCustomTableNaming();
+
+        // Your configuration logic goes here.
+    }
+}
+```
+
+# Column
+
+## Default column convention
+
+A column name is formed as the property name is turned into pascal case.
 
 | Property name | Column name |
 | :------------ | :---------- |
 | name          | Name        |
 | unique_id     | UniqueId    |
 
-## Primary key
+## Implementing custom column convention
 
-PK\_TableName\_PropertyName01\_PropertyName02\_PropertyName03...
+All you have to do is implement the `IColumnNaming` interface in the `FluentInterpreter.NamingConvention` namespace as shown below.
 
-## Foreign key
+```C#
+using FluentInterpreter.NamingConvention;
 
-FK\_DependentTableName\_PrincipalTableName\_PropertyName01\_PropertyName02\_PropertyName03...
+public class MyCustomColumnNaming : IColumnNaming
+{
+    public string GetColumnName(string propertyName)
+    {
+        string result = // Your logic goes here.
 
-## Index
+        return result;
+    }
+}
+```
 
-IX\_TableName\_PropertyName01\_PropertyName02\_PropertyName03...
+Then you have to add an instance of your custom column naming to the `ColumnNaming` property of the `NamingServices` static class in the `FluentInterpreter.NamingConvention` namespace.
 
-## Unique index
+```C#
+public class MyDbContext : DbContext
+{
+    // Your DbSets go here.
 
-UX\_TableName\_PropertyName01\_PropertyName02\_PropertyName03...
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Here (before applying any configurations) you should configure a custom IColumnNaming.
+        NamingServices.ColumnNaming = new MyCustomColumnNaming();
 
-# Creating custom naming conventions
+        // Your configuration logic goes here.
+    }
+}
+```
 
-TODO
+# Primary key
+
+## Default primary key convention
+
+A primary key name is formed using the following template:
+> PK\_TableName\_ColumnName01\_ColumnName02...
+
+| Table name    | Column name - 1 | Column name - 2 | Primary key name                     |
+| :---------    | :-------------- | :-------------- | :----------------------------------- |
+| student       | Name            |                 | PK_student_Name                      |
+| Book          | ID              |                 | PK_Book_ID                           |
+| BooksStudents | Book_ID         | StudentName     | PK_BooksStudents_Book_ID_StudentName |
+
+## Implementing custom primary key convention
+
+All you have to do is implement the `IPrimaryKeyNaming` interface in the `FluentInterpreter.NamingConvention` namespace as shown below.
+
+```C#
+using FluentInterpreter.NamingConvention;
+
+public class MyCustomPrimaryKeyNaming : IPrimaryKeyNaming
+{
+    public string GetConstraintName(string tableName, string[] columns)
+    {
+        string result = // Your logic goes here.
+
+        return result;
+    }
+}
+```
+
+Then you have to add an instance of your custom primary key naming to the `PrimaryKeyNaming` property of the `NamingServices` static class in the `FluentInterpreter.NamingConvention` namespace.
+
+```C#
+public class MyDbContext : DbContext
+{
+    // Your DbSets go here.
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Here (before applying any configurations) you should configure a custom IPrimaryKeyNaming.
+        NamingServices.PrimaryKeyNaming = new MyCustomPrimaryKeyNaming();
+
+        // Your configuration logic goes here.
+    }
+}
+```
+
+# Foreign key
+
+## Default foreign key convention
+
+A foreign key name is formed using the following template:
+> FK\_DependentTableName\_PrincipalTableName\_ColumnName01\_ColumnName02...
+
+| Dependent table name | Principal table name | Column name - 1 | Column name - 2 | Primary key name                          |
+| :------------------- | :------------------- | :-------------- | :-------------- | :---------------------------------------- |
+| Car                  | color                | colorId         |                 | FK_Car_color_colorId                      |
+| Manufacturers        | Products             | manufacturer_id |                 | FK_Products_Manufacturers_manufacturer_id |
+| Dependent            | Principal            | FirstId         | SecondId        | FK_Dependent_Principal_FirstId_SecondId   |
+
+## Implementing custom foreign key convention
+
+All you have to do is implement the `IForeignKeyNaming` interface in the `FluentInterpreter.NamingConvention` namespace as shown below.
+
+```C#
+using FluentInterpreter.NamingConvention;
+
+public class MyCustomForeignKeyNaming : IForeignKeyNaming
+{
+    public string GetConstraintName(string dependentTable, string principalTable, string[] properties)
+    {
+        string result = // Your logic goes here.
+
+        return result;
+    }
+}
+```
+
+Then you have to add an instance of your custom foreign key naming to the `ForeignKeyNaming` property of the `NamingServices` static class in the `FluentInterpreter.NamingConvention` namespace.
+
+```C#
+public class MyDbContext : DbContext
+{
+    // Your DbSets go here.
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Here (before applying any configurations) you should configure a custom IForeignKeyNaming.
+        NamingServices.ForeignKeyNaming = new MyCustomForeignKeyNaming();
+
+        // Your configuration logic goes here.
+    }
+}
+```
+
+# Index
+
+IX\_TableName\_ColumnName01\_ColumnName02...
+
+# Unique index
+
+UX\_TableName\_ColumnName01\_ColumnName02...

@@ -7,7 +7,7 @@ In this page you will learn how to properly configure a type resolver for your d
 
 # Default type resolver
 
-To configure a default type resolver for your database you should call the `ConfigureTypeResolver` extension method of the `DbContext` class located in the `FluentInterpreter.PropertiesConfiguration` namespace with no arguments. A pre-made `ITypeResolver` is configured if such exists for the current provider. See the [Versions page](Versions)
+To configure a default type resolver for your database you should call the `ConfigureTypeResolver` extension method of the `DbContext` class located in the `FluentInterpreter.PropertiesConfiguration` namespace with no arguments. A pre-made `ITypeResolver` is configured if such exists for the current provider. See the [Versions page](Versions) for more information about the supported providers.
 
 ``` C#
 public class MyDbContext : DbContext
