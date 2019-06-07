@@ -118,11 +118,11 @@ public class MyDbContext : DbContext
 A primary key name is formed using the following template:
 > PK\_TableName\_ColumnName01\_ColumnName02...
 
-| Table name    | Column name - 1 | Column name - 2 | Primary key name                     |
-| :---------    | :-------------- | :-------------- | :----------------------------------- |
-| student       | Name            |                 | PK_student_Name                      |
-| Book          | ID              |                 | PK_Book_ID                           |
-| BooksStudents | Book_ID         | StudentName     | PK_BooksStudents_Book_ID_StudentName |
+| Table name    | First column name | Second column name | Primary key name                     |
+| :---------    | :---------------- | :----------------- | :----------------------------------- |
+| student       | Name              |                    | PK_student_Name                      |
+| Book          | ID                |                    | PK_Book_ID                           |
+| BooksStudents | Book_ID           | StudentName        | PK_BooksStudents_Book_ID_StudentName |
 
 ## Implementing custom primary key convention
 
@@ -166,11 +166,11 @@ public class MyDbContext : DbContext
 A foreign key name is formed using the following template:
 > FK\_DependentTableName\_PrincipalTableName\_ColumnName01\_ColumnName02...
 
-| Dependent table name | Principal table name | Column name - 1 | Column name - 2 | Primary key name                          |
-| :------------------- | :------------------- | :-------------- | :-------------- | :---------------------------------------- |
-| Car                  | color                | colorId         |                 | FK_Car_color_colorId                      |
-| Manufacturers        | Products             | manufacturer_id |                 | FK_Products_Manufacturers_manufacturer_id |
-| Dependent            | Principal            | FirstId         | SecondId        | FK_Dependent_Principal_FirstId_SecondId   |
+| Dependent table name | Principal table name | First column name | Second column name | Primary key name                          |
+| :------------------- | :------------------- | :---------------- | :----------------- | :---------------------------------------- |
+| Car                  | color                | colorId           |                    | FK_Car_color_colorId                      |
+| Manufacturers        | Products             | manufacturer_id   |                    | FK_Products_Manufacturers_manufacturer_id |
+| Dependent            | Principal            | FirstId           | SecondId           | FK_Dependent_Principal_FirstId_SecondId   |
 
 ## Implementing custom foreign key convention
 
