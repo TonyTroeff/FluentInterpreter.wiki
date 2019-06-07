@@ -15,7 +15,11 @@ In this page you will learn what naming conventions does the FluentInterpreter i
   - [Default convention](#default-foreign-key-convention)
   - [Implementing custom convention](#implementing-custom-foreign-key-convention)
 - [Index](#index)
+  - [Default convention](#default-index-convention)
+  - [Implementing custom convention](#implementing-custom-index-convention)
 - [Unique index](#unique-index)
+  - [Default convention](#default-unique-index-convention)
+  - [Implementing custom convention](#implementing-custom-unique-index-convention)
 
 # Table
 
@@ -119,7 +123,7 @@ A primary key name is formed using the following template:
 > PK\_TableName\_ColumnName01\_ColumnName02...
 
 | Table name    | First column name | Second column name | Primary key name                     |
-| :---------    | :---------------- | :----------------- | :----------------------------------- |
+| :------------ | :---------------- | :----------------- | :----------------------------------- |
 | student       | Name              |                    | PK_student_Name                      |
 | Book          | ID                |                    | PK_Book_ID                           |
 | BooksStudents | Book_ID           | StudentName        | PK_BooksStudents_Book_ID_StudentName |
@@ -166,7 +170,7 @@ public class MyDbContext : DbContext
 A foreign key name is formed using the following template:
 > FK\_DependentTableName\_PrincipalTableName\_ColumnName01\_ColumnName02...
 
-| Dependent table name | Principal table name | First column name | Second column name | Primary key name                          |
+| Dependent table name | Principal table name | First column name | Second column name | Foreign key name                          |
 | :------------------- | :------------------- | :---------------- | :----------------- | :---------------------------------------- |
 | Car                  | color                | colorId           |                    | FK_Car_color_colorId                      |
 | Manufacturers        | Products             | manufacturer_id   |                    | FK_Products_Manufacturers_manufacturer_id |
@@ -209,8 +213,96 @@ public class MyDbContext : DbContext
 
 # Index
 
-IX\_TableName\_ColumnName01\_ColumnName02...
+## Default index convention
+
+An index name is formed using the following template:
+> IX\_TableName\_ColumnName01\_ColumnName02...
+
+| Table name | First column name | Second column name | Index name                           |
+| :--------- | :---------------- | :----------------- | :----------------------------------- |
+| Colors     | Code              |                    | IX_Colors_Code                       |
+| Book       | ISBN              |                    | IX_Book_ISBN                         |
+| Animals    | Name              | Age                | IX_Animals_Name_Age                  |
+
+## Implementing custom index convention
+
+All you have to do is implement the `IIndexNaming` interface in the `FluentInterpreter.NamingConvention` namespace as shown below.
+
+```C#
+using FluentInterpreter.NamingConvention;
+
+public class MyCustomIndexNaming : IIndexNaming
+{
+    public string string GetConstraintName(string tableName, string[] properties)
+    {
+        string result = // Your logic goes here.
+
+        return result;
+    }
+}
+```
+
+Then you have to add an instance of your custom index naming to the `IndexNaming` property of the `NamingServices` static class in the `FluentInterpreter.NamingConvention` namespace.
+
+```C#
+public class MyDbContext : DbContext
+{
+    // Your DbSets go here.
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Here (before applying any configurations) you should configure a custom IIndexNaming.
+        NamingServices.IndexNaming = new MyCustomIndexNaming();
+
+        // Your configuration logic goes here.
+    }
+}
+```
 
 # Unique index
 
-UX\_TableName\_ColumnName01\_ColumnName02...
+## Default unique index convention
+
+A unique index name is formed using the following template:
+> UX\_TableName\_ColumnName01\_ColumnName02...
+
+| Table name | First column name | Second column name | Index name                           |
+| :--------- | :---------------- | :----------------- | :----------------------------------- |
+| Person     | Name              |                    | UX_Colors_Name                       |
+| users      | Username          |                    | UX_users_Username                    |
+| Book       | author            | nAME               | UX_Book_author_nAME                  |
+
+## Implementing custom unique index convention
+
+All you have to do is implement the `IUniqueIndexNaming` interface in the `FluentInterpreter.NamingConvention` namespace as shown below.
+
+```C#
+using FluentInterpreter.NamingConvention;
+
+public class MyCustomUniqueIndexNaming : IUniqueIndexNaming
+{
+    public string string GetConstraintName(string tableName, string[] properties)
+    {
+        string result = // Your logic goes here.
+
+        return result;
+    }
+}
+```
+
+Then you have to add an instance of your custom unique index naming to the `UniqueIndexNaming` property of the `NamingServices` static class in the `FluentInterpreter.NamingConvention` namespace.
+
+```C#
+public class MyDbContext : DbContext
+{
+    // Your DbSets go here.
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        // Here (before applying any configurations) you should configure a custom IIndexNaming.
+        NamingServices.UniqueIndexNaming = new MyCustomUniqueIndexNaming();
+
+        // Your configuration logic goes here.
+    }
+}
+```
