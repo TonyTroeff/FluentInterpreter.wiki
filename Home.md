@@ -11,7 +11,8 @@ The FluentInterpreter provides:
 
 1. Naming conventions for tables, columns and constraints;
 2. Type resolving functionality with some pre-made resolvers;
-3. Options for customizing both the name conventions and the type resolvers.
+3. Options for customizing both the name conventions and the type resolvers;
+4. A lot of extension methods that make the database configuration process much more easier.
 
 # Prerequisites
 
