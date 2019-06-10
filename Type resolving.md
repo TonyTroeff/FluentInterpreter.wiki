@@ -1,4 +1,4 @@
-In this page you will learn how to properly configure and use a type resolver for your database.
+In this page you will learn how to properly resolve types and configure a type resolver for your project.
 
 # Table of contents
 
@@ -6,7 +6,7 @@ In this page you will learn how to properly configure and use a type resolver fo
 - [Configuring custom type resolver](#configuring-custom-type-resolver)
 - [Type resolving](#type-resolving)
 
-# Default type resolver
+# Configuring default type resolver
 
 To configure a default type resolver for your database you should call the `ConfigureTypeResolver` extension method of the `DbContext` class located in the `FluentInterpreter.PropertiesConfiguration` namespace with no arguments. A pre-made `ITypeResolver` is configured if such exists for the current provider. See the [Versions page](Versions) for more information about the supported providers for your version of FluentInterpreter.
 
@@ -25,7 +25,7 @@ public class MyDbContext : DbContext
 }
 ```
 
-# Custom type resolver
+# Configuring custom type resolver
 
 To develop your own custom type resolver, you have to create a new class and inherit the `ITypeResolver` interface. You may follow this guidances to configure it:
 
