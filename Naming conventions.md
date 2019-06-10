@@ -5,9 +5,11 @@ In this page you will learn what naming conventions does the FluentInterpreter i
 - [Table](#table)
   - [Default convention](#default-table-convention)
   - [Implementing custom convention](#implementing-custom-table-convention)
+  - [Applying naming convention](#applying-table-naming-convention)
 - [Column](#column)
   - [Default convention](#default-column-convention)
   - [Implementing custom convention](#implementing-custom-column-convention)
+  - [Applying naming convention](#applying-column-naming-convention)
 - [Primary key](#primary-key)
   - [Default convention](#default-primary-key-convention)
   - [Implementing custom convention](#implementing-custom-primary-key-convention)
@@ -69,6 +71,25 @@ public class MyDbContext : DbContext
 }
 ```
 
+## Applying table naming convention
+
+To apply a naming convention to a table, you should call the `Name` extension method. If you are using your own custom naming convention, be sure that you have assigned to the `TableNaming` property an instance of it!
+
+```C#
+public class Table
+{
+    // Your properties go here...
+}
+
+class TableConfiguration : IEntityTypeConfiguration<Table>
+{
+    public void Configure(EntityTypeBuilder<Table> builder)
+    {
+        builder.Name();
+    }
+}
+```
+
 # Column
 
 ## Default column convention
@@ -111,6 +132,25 @@ public class MyDbContext : DbContext
         NamingServices.ColumnNaming = new MyCustomColumnNaming();
 
         // Your configuration logic goes here.
+    }
+}
+```
+
+## Applying column naming convention
+
+To apply a naming convention to a column, you should call the `Name` extension method. If you are using your own custom naming convention, be sure that you have assigned to the `ColumnNaming` property an instance of it!
+
+```C#
+public class Table
+{
+    public object Column { get; set; }
+}
+
+class TableConfiguration : IEntityTypeConfiguration<Table>
+{
+    public void Configure(EntityTypeBuilder<Table> builder)
+    {
+        builder.Property(t => t.Column).Name();
     }
 }
 ```
