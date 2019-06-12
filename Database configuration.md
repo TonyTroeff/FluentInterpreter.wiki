@@ -11,6 +11,8 @@ In this page you will learn how to properly configure your database tables, colu
 - [Configuring constraints](#configuring-constraints)
   - [Primary key](#primary-key)
   - [Foreign key](#foreign-key)
+    - [One to many](#one-to-many)
+    - [Many to one](#many-to-one)
   - [Index](#index)
   - [Unique index](#unique-index)
 
@@ -67,14 +69,61 @@ class TableConfiguration : IEntityTypeConfiguration<Table>
 {
     public void Configure(EntityTypeBuilder<Table> builder)
     {
-        builder.PrimaryKey(p => new { FirstPrimaryKeyProperty, SecondPrimaryKeyProperty});
+        builder.PrimaryKey(p => new { FirstPrimaryKeyProperty, SecondPrimaryKeyProperty });
     }
 }
 ```
 
 ## Foreign key
 
-TODO
+You can configure a foreign key in two ways: using the `OneToMany` or the `ManyToOne` extension methods. Assume the following relation.
+
+```C#
+class DependentTable
+{
+    public int Id { get; set; }
+
+    public int ForeignKeyProperty { get; set; }
+    public PrincipalTable DependentNavigationProperty { get; set; }
+    // Other properties go there.
+}
+
+class PrincipalTable
+{
+    public int Id { get; set; }
+
+    public ICollection<DependentTable> PrincipalNavigationProperty { get; set; }
+    // Other properties go there.
+}
+```
+
+### One to many
+
+To configure it from the perspective of the dependent table you can use the following piece of code for the upper structure.
+
+```C#
+class DependentTableConfiguration : IEntityTypeConfiguration<DependentTable>
+{
+    public void Configure(EntityTypeBuilder<DependentTable> builder)
+    {
+        builder.OneToMany(dt => dt.DependentNavigationProperty, pt => pt.PrincipalNavigationProperty, dt => dt.ForeignKeyProperty)
+    }
+}
+```
+
+### Many to one
+
+To configure it from the perspective of the principal table you can use the following piece of code for the upper structure.
+
+```C#
+class PrincipalTableConfiguration : IEntityTypeConfiguration<PrincipalTable>
+{
+    public void Configure(EntityTypeBuilder<PrincipalTable> builder)
+    {
+        builder.ManyToOne(pt => pt.PrincipalNavigationProperty, dt => dt.DependentNavigationProperty, dt => dt.ForeignKeyProperty)
+    }
+}
+```
 
 ## Index
 
