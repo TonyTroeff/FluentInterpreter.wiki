@@ -87,7 +87,7 @@ public class MyDbContext : DbContext
 
 # Type resolving
 
-During the configuration process there are five different ways to resolve types:
+You have to include the `FluentInterpreter.PropertiesConfiguration` using directive to use the type resolving feature. During the configuration process there are five different ways to resolve types:
 
 1. If a column type can be determined without any additional parameters or logic, the you should cal the `ResolveType` extension method;
 2. If a column is a string, then it is recommended to use the `StringType` extension method;

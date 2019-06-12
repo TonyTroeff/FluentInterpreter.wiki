@@ -54,6 +54,8 @@ class TableConfiguration : IEntityTypeConfiguration<Table>
 
 # Configuring constraints
 
+For all of the following configurations you have to include the `FluentInterpreter.DatabaseConfiguration` using directive. There is also an option to use a `string[]` with the properties' names that construct the constraint, but it's most recommended to use a lambda expression.
+
 ## Primary key
 
 You can configure a primary key using the `PrimaryKey` extension method and passing as an argument the properties (or property) that construct the primary key constraint.
@@ -76,7 +78,7 @@ class TableConfiguration : IEntityTypeConfiguration<Table>
 
 ## Foreign key
 
-You can configure a foreign key in two ways: using the `OneToMany` or the `ManyToOne` extension methods. Assume the following relation.
+You can configure a foreign key in two ways: using the `OneToMany` or the `ManyToOne` extension methods. Assume the following relation structure.
 
 ```C#
 class DependentTable
@@ -127,8 +129,42 @@ class PrincipalTableConfiguration : IEntityTypeConfiguration<PrincipalTable>
 
 ## Index
 
-TODO
+You can configure an index using the `Index` extension method and passing as an argument the properties (or property) that construct the index constraint.
+
+```C#
+class Table
+{
+    public ColumnType FirstIndexProperty { get; set; }
+    public ColumnType SecondIndexProperty { get; set; }
+}
+
+class TableConfiguration : IEntityTypeConfiguration<Table>
+{
+    public void Configure(EntityTypeBuilder<Table> builder)
+    {
+        builder.Index(p => new { FirstIndexProperty, SecondIndexProperty });
+    }
+}
+```
+
+TODO: Add filter description!
 
 ## Unique index
 
-TODO
+You can configure a unique index using the `Unique` extension method and passing as an argument the properties (or property) that construct the unique index constraint.
+
+```C#
+class Table
+{
+    public ColumnType FirstUniqueIndexProperty { get; set; }
+    public ColumnType SecondUniqueIndexProperty { get; set; }
+}
+
+class TableConfiguration : IEntityTypeConfiguration<Table>
+{
+    public void Configure(EntityTypeBuilder<Table> builder)
+    {
+        builder.Unique(p => new { FirstUniqueIndexProperty, SecondUniqueIndexProperty });
+    }
+}
+```

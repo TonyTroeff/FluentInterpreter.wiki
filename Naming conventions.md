@@ -73,7 +73,7 @@ public class MyDbContext : DbContext
 
 ## Applying table naming convention
 
-To apply a naming convention to a table, you should call the `Name` extension method. If you are using your own custom naming convention, be sure that you have assigned to the `TableNaming` property an instance of it!
+To apply a naming convention to a table, you should call the `Name` extension method. Firstly, you have to include the `FluentInterpreter.DatabaseConfiguration` using directive. If you are using your own custom naming convention, be sure that you have assigned to the `TableNaming` property an instance of it!
 
 ```C#
 public class Table
@@ -138,7 +138,7 @@ public class MyDbContext : DbContext
 
 ## Applying column naming convention
 
-To apply a naming convention to a column, you should call the `Name` extension method. If you are using your own custom naming convention, be sure that you have assigned to the `ColumnNaming` property an instance of it!
+To apply a naming convention to a column, you should call the `Name` extension method. Firstly, you have to include the `FluentInterpreter.PropertiesConfiguration` using directive. If you are using your own custom naming convention, be sure that you have assigned to the `ColumnNaming` property an instance of it!
 
 ```C#
 public class Table
