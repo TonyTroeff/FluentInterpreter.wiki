@@ -143,7 +143,7 @@ To apply a naming convention to a column, you should call the `Name` extension m
 ```C#
 public class Table
 {
-    public object Column { get; set; }
+    public ColumnType Column { get; set; }
 }
 
 class TableConfiguration : IEntityTypeConfiguration<Table>

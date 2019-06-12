@@ -24,7 +24,7 @@ You can configure the table name using the `Name` extension method. Visit [this 
 
 ## Configuring column name
 
-You can configure a column name using the `Name` extension method. Visit [this link](Naming&#32;conventions#applying-column-naming-convention) for more information.
+You can configure a column name using the `Name` extension method of the selected property. Visit [this link](Naming&#32;conventions#applying-column-naming-convention) for more information.
 
 ## Configuring column types
 
@@ -32,7 +32,7 @@ You can configure a column type using some of the extension methods described in
 
 ## Configuring default value for a column
 
-You can configure a default value for a column using the `Default` extension method.
+You can configure a default value for a column using the `Default` extension method of the selected property.
 
 ```C#
 class Table
@@ -40,9 +40,9 @@ class Table
     public ColumnType Column { get; set; }
 }
 
-class PersonConfiguration : IEntityTypeConfiguration<Person>
+class TableConfiguration : IEntityTypeConfiguration<Table>
 {
-    public void Configure(EntityTypeBuilder<Person> builder)
+    public void Configure(EntityTypeBuilder<Table> builder)
     {
         object defaultValue = // Some value
         builder.Property(p => p.Column).Default(defaultValue);
@@ -54,7 +54,23 @@ class PersonConfiguration : IEntityTypeConfiguration<Person>
 
 ## Primary key
 
-TODO
+You can configure a primary key using the `PrimaryKey` extension method and passing as an argument the properties (or property) that construct the primary key constraint.
+
+```C#
+class Table
+{
+    public ColumnType FirstPrimaryKeyProperty { get; set; }
+    public ColumnType SecondPrimaryKeyProperty { get; set; }
+}
+
+class TableConfiguration : IEntityTypeConfiguration<Table>
+{
+    public void Configure(EntityTypeBuilder<Table> builder)
+    {
+        builder.PrimaryKey(p => new { FirstPrimaryKeyProperty, SecondPrimaryKeyProperty});
+    }
+}
+```
 
 ## Foreign key
 
